@@ -13,13 +13,28 @@ type FetchParams = {
 
 export const fetchNotifications = async (
   params: FetchParams
-): Promise<NotificationItem[]> => {
+): Promise<{
+  items: NotificationItem[];
+  pagination: { limit: number; page: number; total: number } | null;
+}> => {
   const response = await api.get("/notifications", {
     params: {
       limit: params.limit,
       page: params.page,
       notification_type: params.notification_type || undefined
     }
+  });
+  return {
+    items: response.data?.data || [],
+    pagination: response.data?.pagination || null
+  };
+};
+
+export const fetchTopNotifications = async (
+  limit: number
+): Promise<NotificationItem[]> => {
+  const response = await api.get("/notifications/top", {
+    params: { limit }
   });
   return response.data?.data || [];
 };

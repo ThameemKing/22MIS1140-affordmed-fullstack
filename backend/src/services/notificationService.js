@@ -12,9 +12,12 @@ const fetchNotificationsFromEvaluation = async ({
   if (notificationType) params.set("notification_type", notificationType);
   url.search = params.toString();
 
-  const response = await fetch(url.toString(), {
-    headers: { "Content-Type": "application/json" }
-  });
+  const headers = { "Content-Type": "application/json" };
+  if (process.env.EVAL_API_AUTH) {
+    headers.Authorization = process.env.EVAL_API_AUTH;
+  }
+
+  const response = await fetch(url.toString(), { headers });
 
   if (!response.ok) {
     throw new Error(`Evaluation API error: ${response.status}`);

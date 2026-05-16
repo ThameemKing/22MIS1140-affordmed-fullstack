@@ -10,6 +10,7 @@ Express API for notifications, logging middleware, Socket.IO realtime events, an
 
 ## Environment
 - `EVAL_API_BASE` (optional): defaults to the evaluation service URL
+- `EVAL_API_AUTH` (optional): Authorization header for the evaluation API
 
 ## Key Folders
 - `src/middleware`: logging middleware

@@ -1,0 +1,1 @@
+Place desktop screenshots in screenshots/desktop and mobile screenshots in screenshots/mobile.

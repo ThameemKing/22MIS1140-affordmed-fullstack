@@ -1,0 +1,9 @@
+{
+  "name": "22mis1140-affordmed-fullstack",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "lint": "echo Add lint step",
+    "test": "echo Add tests"
+  }
+}

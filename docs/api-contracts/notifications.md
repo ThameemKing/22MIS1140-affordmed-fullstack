@@ -11,6 +11,9 @@ Fetch paginated notifications.
 - `page` (number)
 - `notification_type` (Event | Result | Placement)
 
+### Headers (if required by evaluation API)
+- `Authorization`: provided by the evaluation team
+
 ### Response 200
 ```json
 {

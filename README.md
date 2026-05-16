@@ -36,6 +36,9 @@ Frontend runs on `http://localhost:3000`.
 ## API Explanation
 See [docs/api-contracts/notifications.md](docs/api-contracts/notifications.md) for endpoint contracts, pagination, filtering, and WebSocket events.
 
+## Evaluation API Auth Note
+If the evaluation API requires an Authorization header at runtime, set `EVAL_API_AUTH` in `backend/.env` and call the backend proxy at `http://localhost:5000/api` from the frontend.
+
 ## Scalability Explanation
 - Database indexing and composite indexes for frequent filters
 - Redis caching for unread counts and recent notifications

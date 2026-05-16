@@ -1,4 +1,4 @@
-# Backend सेवा
+# Backend Service
 
 ## Overview
 Express API for notifications, logging middleware, Socket.IO realtime events, and BullMQ queue processing.
@@ -7,6 +7,9 @@ Express API for notifications, logging middleware, Socket.IO realtime events, an
 1. Copy `.env.example` to `.env`
 2. `npm install`
 3. `npm run dev`
+
+## Environment
+- `EVAL_API_BASE` (optional): defaults to the evaluation service URL
 
 ## Key Folders
 - `src/middleware`: logging middleware

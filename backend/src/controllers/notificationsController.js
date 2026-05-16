@@ -1,16 +1,20 @@
 const { getTopNotifications } = require("../services/priorityService");
+const {
+  fetchNotificationsFromEvaluation
+} = require("../services/notificationService");
 
 const listNotifications = async (req, res) => {
   const { limit = 10, page = 1, notification_type } = req.query;
-  res.status(200).json({
-    data: [],
-    pagination: {
+  try {
+    const payload = await fetchNotificationsFromEvaluation({
       limit: Number(limit),
       page: Number(page),
-      total: 0
-    },
-    filter: notification_type || null
-  });
+      notificationType: notification_type || null
+    });
+    res.status(200).json(payload);
+  } catch (error) {
+    res.status(502).json({ error: "Upstream service error" });
+  }
 };
 
 const listTopNotifications = async (req, res) => {

@@ -1,4 +1,4 @@
-# Notifications API قرارداد
+# Notifications API Contract
 
 ## Base URL
 `http://4.224.186.213/evaluation-service`
